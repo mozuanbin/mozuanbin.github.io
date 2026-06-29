@@ -1,0 +1,12 @@
+{{ define "main" }}
+<article class="page page-narrow">
+  <header class="page-header">
+    <p class="eyebrow"><a href="{{ "/blog/" | relURL }}">Blog</a></p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Date }}<p class="meta">{{ .Format "Jan 2, 2006" }}</p>{{ end }}
+  </header>
+  <div class="prose">
+    {{ .Content }}
+  </div>
+</article>
+{{ end }}

@@ -1,0 +1,189 @@
+{{ define "main" }}
+{{ $papers := site.Data.papers | default slice }}
+{{ $teaching := site.Data.teaching | default slice }}
+{{ $awards := site.Data.awards | default slice }}
+{{ $education := site.Data.education | default slice }}
+{{ $projects := site.Data.projects | default slice }}
+{{ $presentations := site.Data.presentations | default slice }}
+{{ $working := where $papers "status" "in" (slice "working paper" "work in progress" "under review" "revise and resubmit") }}
+{{ $published := where $papers "status" "in" (slice "published" "accepted") }}
+{{ $jobMarket := where $papers "job_market_paper" true }}
+
+<section class="hero page-narrow" aria-labelledby="hero-title">
+  <div class="hero-media">
+    {{ with site.Params.photo }}
+      <img src="{{ . | relURL }}" alt="Portrait of {{ site.Title }}" width="180" height="180">
+    {{ end }}
+  </div>
+  <div class="hero-copy">
+    <p class="eyebrow">{{ site.Params.affiliation }}</p>
+    <h1 id="hero-title">{{ site.Title }}</h1>
+    <p class="role">{{ site.Params.program }}<br>{{ site.Params.university }}</p>
+    <p class="tagline">{{ site.Params.tagline }}</p>
+    <div class="hero-actions">
+      <a class="button" href="{{ site.Params.cv | relURL }}">CV (PDF)</a>
+      <a class="button secondary" href="mailto:{{ site.Params.email }}">Email</a>
+    </div>
+  </div>
+</section>
+
+<section class="section page-narrow" id="about" aria-labelledby="about-title">
+  <h2 id="about-title">Bio</h2>
+  <div class="prose">
+    {{ .Content }}
+  </div>
+  {{ with site.Params.interests }}
+    <ul class="tag-list" aria-label="Research interests">
+      {{ range . }}
+        <li>{{ . }}</li>
+      {{ end }}
+    </ul>
+  {{ end }}
+</section>
+
+<section class="section page-narrow" id="research" aria-labelledby="research-title">
+  <h2 id="research-title">Research</h2>
+
+  {{ if $jobMarket }}
+    {{ range $jobMarket }}
+      <article class="paper paper-featured">
+        <div class="paper-heading">
+          <h3>
+            {{ if .pdf }}<a href="{{ .pdf | relURL }}">{{ .title }}</a>{{ else if .link }}<a href="{{ .link }}" target="_blank" rel="noopener">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}
+          </h3>
+          <span class="badge">{{ .status }}</span>
+        </div>
+        <p class="meta">{{ delimit .authors ", " }}{{ with .year }} ({{ . }}){{ end }}</p>
+        {{ with .abstract }}<p>{{ . }}</p>{{ end }}
+      </article>
+    {{ end }}
+  {{ end }}
+
+  {{ if $working }}
+    <h3 class="subheading">Working Papers</h3>
+    <div class="paper-list">
+      {{ range $working }}
+        <article class="paper">
+          <div class="paper-heading">
+            <h3>
+              {{ if .pdf }}<a href="{{ .pdf | relURL }}">{{ .title }}</a>{{ else if .link }}<a href="{{ .link }}" target="_blank" rel="noopener">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}
+            </h3>
+            <span class="badge">{{ .status }}</span>
+          </div>
+          <p class="meta">{{ delimit .authors ", " }}{{ with .year }} ({{ . }}){{ end }}</p>
+          {{ with .description }}<p>{{ . }}</p>{{ end }}
+        </article>
+      {{ end }}
+    </div>
+  {{ end }}
+
+  {{ if $published }}
+    <h3 class="subheading">Publications</h3>
+    <div class="paper-list">
+      {{ range $published }}
+        <article class="paper">
+          <div class="paper-heading">
+            <h3>
+              {{ if .pdf }}<a href="{{ .pdf | relURL }}">{{ .title }}</a>{{ else if .link }}<a href="{{ .link }}" target="_blank" rel="noopener">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}
+            </h3>
+            <span class="badge">{{ .status }}</span>
+          </div>
+          <p class="meta">{{ delimit .authors ", " }}{{ with .year }} ({{ . }}){{ end }}{{ with .venue }}. {{ . }}{{ end }}</p>
+        </article>
+      {{ end }}
+    </div>
+  {{ end }}
+</section>
+
+{{ if $presentations }}
+<section class="section page-narrow" id="talks" aria-labelledby="talks-title">
+  <h2 id="talks-title">Talks & Presentations</h2>
+  <div class="presentation-list">
+    {{ range $presentations }}
+      <article class="presentation">
+        <div class="paper-heading">
+          <h3>{{ .title }}</h3>
+          {{ with .format }}<span class="badge">{{ . }}</span>{{ end }}
+        </div>
+        {{ with .events }}
+          <ul class="event-list">
+            {{ range . }}
+              <li>
+                <span>{{ .venue }}</span>
+                <span class="meta">{{ with .location }}{{ . }}{{ end }}{{ if and .location .date }}, {{ end }}{{ with .date }}{{ . }}{{ end }}</span>
+              </li>
+            {{ end }}
+          </ul>
+        {{ end }}
+      </article>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{ if $education }}
+<section class="section page-narrow" id="education" aria-labelledby="education-title">
+  <h2 id="education-title">Education</h2>
+  <div class="compact-list">
+    {{ range $education }}
+      <article>
+        <h3>{{ .degree }}</h3>
+        <p class="meta">{{ .institution }}, {{ .years }}</p>
+      </article>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{ if $projects }}
+<section class="section page-narrow" id="projects" aria-labelledby="projects-title">
+  <h2 id="projects-title">Software & Projects</h2>
+  <div class="compact-list">
+    {{ range $projects }}
+      <article>
+        <h3>{{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}</h3>
+        <p>{{ .description }}</p>
+      </article>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{ if $teaching }}
+<section class="section page-narrow" id="teaching" aria-labelledby="teaching-title">
+  <h2 id="teaching-title">Teaching</h2>
+  <div class="compact-list">
+    {{ range $teaching }}
+      <article>
+        <h3>{{ .course }}</h3>
+        <p class="meta">{{ .role }}, {{ .institution }}, {{ .term }}</p>
+      </article>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{ if $awards }}
+<section class="section page-narrow" id="awards" aria-labelledby="awards-title">
+  <h2 id="awards-title">Awards</h2>
+  <div class="compact-list">
+    {{ range $awards }}
+      <article>
+        <h3>{{ .title }}</h3>
+        <p>{{ .detail }}</p>
+        <p class="meta">{{ .institution }}{{ with .date }}, {{ . }}{{ end }}</p>
+      </article>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+<section class="section page-narrow" id="contact" aria-labelledby="contact-title">
+  <h2 id="contact-title">Contact</h2>
+  <div class="contact-block">
+    <p><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
+    <p>{{ site.Params.affiliation }}<br>{{ site.Params.university }}</p>
+    <p>Advisor: {{ site.Params.advisor }}</p>
+  </div>
+</section>
+{{ end }}
