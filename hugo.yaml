@@ -1,4 +1,4 @@
-baseURL: "https://mozuanbin.github.io/"
+baseURL: "https://magej1.github.io/mozuanbin.github.io/"
 title: "Zuanbin MO"
 languageCode: en-us
 
@@ -11,8 +11,8 @@ params:
   university: "The University of Tokyo"
   advisor: "Yutaro SAKAI"
   tagline: "Marine and fisheries governance, trade, climate shocks, and economics."
-  photo: "/images/photo.jpg"
-  cv: "/files/cv.pdf"
+  photo: "images/photo.jpg"
+  cv: "files/cv.pdf"
   interests:
     - "Fisheries Governance"
     - "Illegal, Unreported, and Unregulated (IUU) Fishing"
@@ -23,22 +23,22 @@ params:
 menu:
   main:
     - name: Research
-      url: "/#research"
+      url: "#research"
       weight: 10
     - name: Talks
-      url: "/#talks"
+      url: "#talks"
       weight: 20
     - name: Teaching
-      url: "/#teaching"
+      url: "#teaching"
       weight: 30
     - name: Awards
-      url: "/#awards"
+      url: "#awards"
       weight: 40
     - name: CV
-      url: "/files/cv.pdf"
+      url: "files/cv.pdf"
       weight: 50
     - name: Contact
-      url: "/#contact"
+      url: "#contact"
       weight: 60
 
 markup:
