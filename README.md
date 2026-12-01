@@ -7,8 +7,6 @@ The site is intentionally small and maintainable:
 - Main content: `content/_index.md`
 - Papers: `data/papers.yaml`
 - Talks and presentations: `data/presentations.yaml`
-- Teaching: `data/teaching.yaml`
-- Awards: `data/awards.yaml`
 - CV: `static/files/cv.pdf`
 - Styles: `assets/css/style.css`
 

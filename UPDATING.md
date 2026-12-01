@@ -16,30 +16,15 @@ Edit `data/papers.yaml` and add a new entry:
   venue: ""
   pdf: "/files/paper-title.pdf"
   link: ""
-  abstract: ""
-  description: "One sentence about the paper."
   job_market_paper: false
-  tags:
-    - "fisheries governance"
 ```
 
 If the paper has a PDF, upload it to `static/files/` and use the same filename in the `pdf` field.
+Use `collaborators` instead of `authors` when listing coauthors without specifying author order. Set `status: "work in progress"` to list an entry separately from working papers.
 
 ## Update The Bio
 
 Edit `content/_index.md`. The paragraphs in that file appear in the Bio section of the homepage.
-
-## Add Teaching
-
-Edit `data/teaching.yaml` and add a new entry:
-
-```yaml
-- course: "Course Name"
-  role: "Teaching Assistant"
-  institution: "The University of Tokyo"
-  term: "2026"
-  instructor: ""
-```
 
 ## Add A Talk Or Presentation
 
@@ -47,10 +32,10 @@ Edit `data/presentations.yaml` and add a new entry:
 
 ```yaml
 - title: "Presentation Title"
-  format: "Presented in person"
   events:
     - venue: "Conference Name"
       location: "City, Country"
+      format: "Oral"
       date: "Jun. 2026"
 ```
 

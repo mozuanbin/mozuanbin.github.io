@@ -1,13 +1,15 @@
 {{ define "main" }}
 {{ $papers := site.Data.papers | default slice }}
-{{ $teaching := site.Data.teaching | default slice }}
-{{ $awards := site.Data.awards | default slice }}
-{{ $education := site.Data.education | default slice }}
 {{ $projects := site.Data.projects | default slice }}
 {{ $presentations := site.Data.presentations | default slice }}
-{{ $working := where $papers "status" "in" (slice "working paper" "work in progress" "under review" "revise and resubmit") }}
+{{ $working := where $papers "status" "in" (slice "working paper" "under review" "revise and resubmit") }}
 {{ $published := where $papers "status" "in" (slice "published" "accepted") }}
-{{ $jobMarket := where $papers "job_market_paper" true }}
+{{ $inProgress := where $papers "status" "work in progress" }}
+{{ $researchGroups := slice
+  (dict "title" "Publications" "papers" $published)
+  (dict "title" "Working Papers" "papers" $working "note" "Working papers are available upon request.")
+  (dict "title" "Work in Progress" "papers" $inProgress)
+}}
 
 <section class="hero page-narrow" aria-labelledby="hero-title">
   <div class="hero-media">
@@ -16,13 +18,14 @@
     {{ end }}
   </div>
   <div class="hero-copy">
-    <p class="eyebrow">{{ site.Params.affiliation }}</p>
     <h1 id="hero-title">{{ site.Title }}</h1>
-    <p class="role">{{ site.Params.program }}<br>{{ site.Params.university }}</p>
-    <p class="tagline">{{ site.Params.tagline }}</p>
+    <p class="role">
+      {{ site.Params.position }}, {{ site.Params.affiliation }},<br>
+      {{ site.Params.school }},<br>
+      {{ site.Params.university }}
+    </p>
     <div class="hero-actions">
       <a class="button" href="{{ site.Params.cv | relURL }}">CV (PDF)</a>
-      <a class="button secondary" href="mailto:{{ site.Params.email }}">Email</a>
     </div>
   </div>
 </section>
@@ -44,54 +47,31 @@
 <section class="section page-narrow" id="research" aria-labelledby="research-title">
   <h2 id="research-title">Research</h2>
 
-  {{ if $jobMarket }}
-    {{ range $jobMarket }}
-      <article class="paper paper-featured">
-        <div class="paper-heading">
-          <h3>
-            {{ if .pdf }}<a href="{{ .pdf | relURL }}">{{ .title }}</a>{{ else if .link }}<a href="{{ .link }}" target="_blank" rel="noopener">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}
-          </h3>
-          <span class="badge">{{ .status }}</span>
-        </div>
-        <p class="meta">{{ delimit .authors ", " }}{{ with .year }} ({{ . }}){{ end }}</p>
-        {{ with .abstract }}<p>{{ . }}</p>{{ end }}
-      </article>
+  {{ range $researchGroups }}
+    {{ if .papers }}
+      <h3 class="subheading">{{ .title }}</h3>
+      {{ with .note }}<p class="meta paper-note">{{ . }}</p>{{ end }}
+      <div class="paper-list">
+        {{ range .papers }}
+          <article class="paper{{ if .job_market_paper }} paper-featured{{ end }}">
+            <div class="paper-heading">
+              <h4>
+                {{ if .pdf }}<a href="{{ .pdf | relURL }}">{{ .title }}</a>{{ else if .link }}<a href="{{ .link }}" target="_blank" rel="noopener">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}
+              </h4>
+              <span class="badge">{{ .status }}</span>
+            </div>
+            {{ if or .authors .collaborators .year .venue }}
+              <p class="meta">
+                {{- with .authors }}{{ delimit . ", " }}{{ end }}
+                {{- with .collaborators }}with {{ delimit . ", " " and " }}{{ end }}
+                {{- with .year }} ({{ . }}){{ end }}
+                {{- if .venue }}{{ if or .authors .collaborators .year }}. {{ end }}<cite>{{ .venue }}</cite>{{ end -}}
+              </p>
+            {{ end }}
+          </article>
+        {{ end }}
+      </div>
     {{ end }}
-  {{ end }}
-
-  {{ if $working }}
-    <h3 class="subheading">Working Papers</h3>
-    <div class="paper-list">
-      {{ range $working }}
-        <article class="paper">
-          <div class="paper-heading">
-            <h3>
-              {{ if .pdf }}<a href="{{ .pdf | relURL }}">{{ .title }}</a>{{ else if .link }}<a href="{{ .link }}" target="_blank" rel="noopener">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}
-            </h3>
-            <span class="badge">{{ .status }}</span>
-          </div>
-          <p class="meta">{{ delimit .authors ", " }}{{ with .year }} ({{ . }}){{ end }}</p>
-          {{ with .description }}<p>{{ . }}</p>{{ end }}
-        </article>
-      {{ end }}
-    </div>
-  {{ end }}
-
-  {{ if $published }}
-    <h3 class="subheading">Publications</h3>
-    <div class="paper-list">
-      {{ range $published }}
-        <article class="paper">
-          <div class="paper-heading">
-            <h3>
-              {{ if .pdf }}<a href="{{ .pdf | relURL }}">{{ .title }}</a>{{ else if .link }}<a href="{{ .link }}" target="_blank" rel="noopener">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}
-            </h3>
-            <span class="badge">{{ .status }}</span>
-          </div>
-          <p class="meta">{{ delimit .authors ", " }}{{ with .year }} ({{ . }}){{ end }}{{ with .venue }}. {{ . }}{{ end }}</p>
-        </article>
-      {{ end }}
-    </div>
   {{ end }}
 </section>
 
@@ -103,32 +83,21 @@
       <article class="presentation">
         <div class="paper-heading">
           <h3>{{ .title }}</h3>
-          {{ with .format }}<span class="badge">{{ . }}</span>{{ end }}
         </div>
         {{ with .events }}
           <ul class="event-list">
             {{ range . }}
+              {{ $details := slice }}
+              {{ with .location }}{{ $details = $details | append . }}{{ end }}
+              {{ with .format }}{{ $details = $details | append . }}{{ end }}
+              {{ with .date }}{{ $details = $details | append . }}{{ end }}
               <li>
                 <span>{{ .venue }}</span>
-                <span class="meta">{{ with .location }}{{ . }}{{ end }}{{ if and .location .date }}, {{ end }}{{ with .date }}{{ . }}{{ end }}</span>
+                {{ with $details }}<span class="meta">{{ delimit . ", " }}</span>{{ end }}
               </li>
             {{ end }}
           </ul>
         {{ end }}
-      </article>
-    {{ end }}
-  </div>
-</section>
-{{ end }}
-
-{{ if $education }}
-<section class="section page-narrow" id="education" aria-labelledby="education-title">
-  <h2 id="education-title">Education</h2>
-  <div class="compact-list">
-    {{ range $education }}
-      <article>
-        <h3>{{ .degree }}</h3>
-        <p class="meta">{{ .institution }}, {{ .years }}</p>
       </article>
     {{ end }}
   </div>
@@ -143,35 +112,6 @@
       <article>
         <h3>{{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}</h3>
         <p>{{ .description }}</p>
-      </article>
-    {{ end }}
-  </div>
-</section>
-{{ end }}
-
-{{ if $teaching }}
-<section class="section page-narrow" id="teaching" aria-labelledby="teaching-title">
-  <h2 id="teaching-title">Teaching</h2>
-  <div class="compact-list">
-    {{ range $teaching }}
-      <article>
-        <h3>{{ .course }}</h3>
-        <p class="meta">{{ .role }}, {{ .institution }}, {{ .term }}</p>
-      </article>
-    {{ end }}
-  </div>
-</section>
-{{ end }}
-
-{{ if $awards }}
-<section class="section page-narrow" id="awards" aria-labelledby="awards-title">
-  <h2 id="awards-title">Awards</h2>
-  <div class="compact-list">
-    {{ range $awards }}
-      <article>
-        <h3>{{ .title }}</h3>
-        <p>{{ .detail }}</p>
-        <p class="meta">{{ .institution }}{{ with .date }}, {{ . }}{{ end }}</p>
       </article>
     {{ end }}
   </div>

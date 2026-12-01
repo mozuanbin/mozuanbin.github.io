@@ -1,33 +1,39 @@
-- title: "Ports in Storms: Causal Evidence on Typhoon Shocks and Trade at Daily Frequency"
+- title: "Transition to a circular economy in pearl aquaculture: Environmental impacts, consumer preferences, and willingness to pay"
   authors:
-    - "Zuanbin MO"
-    - "Peiran LI"
+    - "Zhonghe Tian"
+    - "Ziqian Xia"
+    - "Nobuyuki Yagi"
+    - "Zuanbin Mo"
+    - "Yutaro Sakai"
   year: 2026
-  status: "working paper"
-  venue: ""
-  pdf: ""
-  link: ""
-  abstract: ""
-  description: "Estimates the effects of typhoon shocks on export performance at high temporal frequency."
-  job_market_paper: false
-  tags:
-    - "climate shocks"
-    - "trade"
-    - "exports"
+  status: "published"
+  venue: "Journal of Cleaner Production, 572, 148898"
+  link: "https://doi.org/10.1016/j.jclepro.2026.148898"
 
-- title: "International Agreements and Domestic Enforcement: The Case of the PSMA in Fisheries Governance"
-  authors:
-    - "Zuanbin MO"
-    - "Xin PAN"
-  year: 2026
+- title: "Sanitary and Technical Regulations in Fishery Trade: Evidence from China\u2019s Fishery Exports"
+  collaborators:
+    - "Yutaro SAKAI"
+    - "Nobuyuki YAGI"
+  status: "revise and resubmit"
+  venue: "Fisheries Research"
+
+- title: "Typhoon Shocks and Export Performance: Evidence from China\u2019s Monthly Export"
+  collaborators:
+    - "Peiran LI"
+    - "Shimizu Chihiro"
   status: "working paper"
-  venue: ""
-  pdf: ""
-  link: ""
-  abstract: ""
-  description: "Examines whether PSMA ratification promotes domestic legal and regulatory frameworks for port state measures."
-  job_market_paper: false
-  tags:
-    - "PSMA"
-    - "fisheries governance"
-    - "IUU fishing"
+
+- title: "Port States Taking Charge: National Legislative Responses to Agreement on Port State Measures in Fisheries Governance"
+  collaborators:
+    - "Xin PAN"
+    - "Yutaro SAKAI"
+    - "Nobuyuki YAGI"
+  status: "working paper"
+
+- title: "Fishing Vessel Responses to the Port State Measures Agreement"
+  collaborators:
+    - "Yutaro SAKAI"
+  status: "work in progress"
+
+- title: "Non-Tariff Measures, Preferential Trade Agreements, and Fishery Trade"
+  status: "work in progress"

@@ -3,22 +3,23 @@ title: "Zuanbin MO"
 languageCode: en-us
 
 params:
-  description: "PhD Candidate, Graduate School of Agricultural and Life Sciences, The University of Tokyo"
+  description: "PhD Candidate, Lab of Global Fisheries Science, Graduate School of Agricultural and Life Sciences, The University of Tokyo"
   author: "Zuanbin MO"
   email: "mozuanbin@g.ecc.u-tokyo.ac.jp"
   affiliation: "Lab of Global Fisheries Science"
-  program: "PhD Candidate, Graduate School of Agricultural and Life Sciences"
+  position: "PhD Candidate"
+  school: "Graduate School of Agricultural and Life Sciences"
   university: "The University of Tokyo"
   advisor: "Yutaro SAKAI"
-  tagline: "Marine and fisheries governance, trade, climate shocks, and economics."
   photo: "images/photo.jpg"
   cv: "files/cv.pdf"
   interests:
-    - "Fisheries Governance"
-    - "Illegal, Unreported, and Unregulated (IUU) Fishing"
+    - "Fisheries Economics"
+    - "Marine Governance"
+    - "IUU Fishing"
     - "Seafood Trade"
-    - "Non-Tariff Measures"
-    - "Climate Shocks and Trade"
+    - "Coastal Fisheries & Livelihoods"
+    - "Climate Shocks & Trade"
 
 menu:
   main:
@@ -28,12 +29,6 @@ menu:
     - name: Talks
       url: "#talks"
       weight: 20
-    - name: Teaching
-      url: "#teaching"
-      weight: 30
-    - name: Awards
-      url: "#awards"
-      weight: 40
     - name: CV
       url: "files/cv.pdf"
       weight: 50

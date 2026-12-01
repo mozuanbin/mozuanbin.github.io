@@ -2,10 +2,8 @@
 title: "Zuanbin MO"
 ---
 
-My research focuses on fisheries governance, seafood trade, and the economic consequences of climate shocks. I am particularly interested in how marine policies and international agreements can strengthen fisheries governance, combat illegal, unreported, and unregulated (IUU) fishing, and shape the behavior of firms, vessels, and governments.
+My research focuses on fisheries economics and policy. I am particularly interested in the regulation of marine and fisheries activities, including how trade policies affect seafood trade and how port state measures shape legal frameworks and vessel behavior in combating illegal, unreported, and unregulated (IUU) fishing.
 
-Before starting my PhD, I studied agricultural and resource economics, with a focus on fisheries trade. My earlier work examined how non-tariff measures and exchange rate movements affect China's and global seafood trade, highlighting how different fisheries sectors, products, and markets respond to changes in trade policy and market conditions.
+My doctoral research examines the effects of non-tariff measures on seafood trade and the role of the Port State Measures Agreement (PSMA) in strengthening domestic fisheries governance and influencing fishing vessel behavior.
 
-My doctoral research examines whether the Port State Measures Agreement (PSMA) improves domestic fisheries governance. One strand of this work studies whether PSMA ratification promotes the development of domestic legal and regulatory frameworks for port state measures. A related project investigates whether the PSMA and domestic port state measures reduce suspected IUU-related fishing behavior, with particular attention to behavioral changes among fishing vessels.
-
-In addition, I study the relationship between climate shocks and trade. In collaboration with data science researchers, I estimate the effects of typhoons on export performance at high temporal frequency, aiming to understand both the mechanisms through which disasters disrupt trade and the pathways of post-disaster recovery.
+Beyond these topics, I study the economic impacts of climate shocks, particularly typhoon-induced trade disruptions and post-disaster recovery. I am also interested in coastal fisheries and fishers&rsquo; livelihoods, building on my experience in field surveys and case studies during my training in agricultural and resource economics. More broadly, I am keen to pursue interdisciplinary marine research that brings together economics, international law, and data science to address ocean-related challenges.
